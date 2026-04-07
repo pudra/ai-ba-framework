@@ -83,6 +83,17 @@ _(List 3-5 edge cases.)_
 
 ---
 
+## Security Considerations
+*(Required when `context/team-conventions.md` mandates a Security Considerations section. Otherwise optional but recommended for any story touching authenticated endpoints, user data, file uploads, or external integrations.)*
+
+- **Authentication:** [How the user is identified — required session, token, or none for public surfaces]
+- **Authorization:** [Which roles or permissions can access this; what HTTP code is returned on miss]
+- **Input validation:** [Server-side validation rules for any user-supplied data; injection sanitization where applicable]
+- **Data exposure:** [Confirm responses do not leak data the requesting user is not permitted to see]
+- **Audit logging:** [What is logged, with what fields, and what retention applies]
+
+---
+
 ## Revision History
 
 | Date | Author | Change |

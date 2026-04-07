@@ -85,7 +85,7 @@ Packages a reviewed story into a developer-ready brief with technical context, A
 /handoff [paste your reviewed story here]
 ```
 
-**Output includes:** Technical summary, API endpoint specifications, database migration notes, frontend component changes, sequence diagram (text), definition of done.
+**Output includes:** Technical summary, API endpoint specifications, database migration notes, frontend component changes, definition of done, open items requiring PO/Tech Lead resolution.
 
 ---
 

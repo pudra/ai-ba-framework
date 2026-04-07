@@ -1,7 +1,7 @@
 ### Test Summary
 - **Feature:** Bulk import for vendor invoices via CSV upload
-- **Total Scenarios:** 28
-- **Breakdown:** 4 Happy Path, 5 Edge Cases, 5 Boundary, 7 Error Scenarios, 3 Security, plus duplicate-handling coverage embedded in edge/error groups
+- **Total Scenarios:** 29
+- **Breakdown:** 4 Happy Path, 6 Edge Cases, 6 Boundary, 8 Error Scenarios, 5 Security
 - **Suggested Test Type:** Both — E2E (Playwright) for upload/results UI flows; Integration (JUnit) for backend validation, persistence, and security; Jest/RTL for upload screen component logic
 
 > **Note on gaps:** This story does not yet meet DoR. Open Questions 1, 2, 3, 4, 6 are unresolved. Wherever a scenario depends on a value not yet defined (`MAX_FILE_SIZE_MB`, exact mandatory field list, finance role name, max row count), the gap is flagged inline rather than guessed.
@@ -66,7 +66,7 @@
 |---|----------|-------|-----------------|----------|
 | 1 | Unauthenticated access to bulk import endpoint | 1. Without an authenticated session, send `POST /api/v1/vendor-invoices/bulk-import` with a valid CSV body. | API returns HTTP 401. No records created. No file persisted to S3. | P1 |
 | 2 | Authenticated user lacking the finance role | 1. Log in as a non-finance user. 2. Attempt to navigate to the bulk import screen and call the bulk-import endpoint directly. | UI entry point not visible. Direct API call returns HTTP 403. Message: `You do not have permission to perform bulk invoice imports`. Audit log records the denied attempt. **Gap:** exact role name pending Open Question 6. | P1 |
-| 3 | CSV formula injection in string fields | 1. Upload a CSV with a row whose `description` is `=cmd|'/c calc'!A1` and another whose `vendor_id` (or string field) starts with `+`, `-`, or `@`. 2. Click "Import". 3. Trigger a download of the error report (and inspect persisted data). | Stored value is sanitised (formula prefix neutralised, e.g., prefixed with `'`) before persistence and before being written into the downloadable error report. Opening the downloaded report in Excel does not execute a formula. | P1 |
+| 3 | CSV formula injection in string fields | 1. Upload a CSV with a row whose `description` is `=cmd|'/c calc'!A1` and another whose `vendor_id` (or string field) starts with `+`, `-`, or `@`. 2. Click "Import". 3. Trigger a download of the error report (and inspect persisted data). | Stored value is sanitized (formula prefix neutralized, e.g., prefixed with `'`) before persistence and before being written into the downloadable error report. Opening the downloaded report in Excel does not execute a formula. | P1 |
 | 4 | Cross-user data exposure via error report | 1. User A uploads a file producing failed rows. 2. User B uploads a different file producing failed rows. 3. User A clicks "Download error report" immediately after User B's upload completes. | User A's downloaded report contains only User A's submission rows. No rows from User B's upload appear. | P1 |
 | 5 | Virus-infected file upload | 1. Upload a CSV containing the EICAR test signature. 2. Click "Import". | File is rejected by the virus scanner before any row is processed. No records created. Failure logged. **Gap:** exact user-facing message not specified in story — confirm with platform security standard. | P2 |
 
@@ -128,17 +128,17 @@
 **Manual / exploratory:**
 - Edge #5 (Unicode/emoji rendering across browsers and downloaded report opened in Excel)
 - Security #5 (EICAR) — must run in an environment with the real virus scanner enabled; not suitable for CI unit/integration tiers
-- Boundary #1 (exact-byte file size) — manual verification once `MAX_FILE_SIZE_MB` is finalised
+- Boundary #1 (exact-byte file size) — manual verification once `MAX_FILE_SIZE_MB` is finalized
 
 ---
 
 ### Coverage Gaps Requiring Resolution Before Test Execution
 
-These gaps come directly from the story's open DoR items and must be closed before this test plan is finalised for sprint:
+These gaps come directly from the story's open DoR items and must be closed before this test plan is finalized for sprint:
 
 1. **Open Question 1** — `MAX_FILE_SIZE_MB` and max row count: blocks Boundary #1, #2, #4 and Error #1.
 2. **Open Question 2** — full mandatory field list and per-field validation rules: may add scenarios for fields beyond those listed in AC #2.
 3. **Open Question 3** — partial-failure rule: AC #4/test #4 assumes "import valid, report failed". If PO changes this, Happy Path #4 and several error tests must be rewritten.
 4. **Open Question 4** — duplicate handling rule: AC #8/Edge #3 assume "reject". If PO changes to "update", several scenarios invert.
 5. **Open Question 6** — finance role name and audit log fields: blocks Security #2 role assertion and any audit-log assertions.
-6. **UX design** — exact button labels, results table layout, and error message placement: E2E selectors cannot be finalised until designs are approved.
+6. **UX design** — exact button labels, results table layout, and error message placement: E2E selectors cannot be finalized until designs are approved.

@@ -93,9 +93,9 @@ src/
 
 | Technology | Usage | Notes |
 |-----------|-------|-------|
-| **Kubernetes (K8s)** | Container orchestration | All services deployed as K8s pods. |
+| **Kubernetes (K8s)** | Container orchestration | All services deployed as K8s pods. We run on AWS EKS (managed Kubernetes). |
 | **Terraform** | Infrastructure as Code | AWS infrastructure provisioned via Terraform. |
-| **AWS** | Cloud provider | Primary services: ECS, RDS, S3, CloudFront, SQS, Lambda. |
+| **AWS** | Cloud provider | Primary services: EKS (managed Kubernetes), RDS, S3, CloudFront, SQS, Lambda. |
 | **Docker** | Containerization | All services containerized. Multi-stage builds for production. |
 | **GitHub Actions** | CI/CD | Automated build, test, and deployment pipelines. |
 

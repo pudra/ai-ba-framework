@@ -1,6 +1,6 @@
 # Implementation Brief: Bulk Import for Vendor Invoices via CSV Upload
 
-> **DoR Warning:** The source story does NOT yet meet Definition of Ready. Open Questions 1, 2, 3, 4, and 6 (file size cap, mandatory field list, partial-failure rule, duplicate rule, role/audit policy) plus UX designs are unresolved. This brief is written against the assumptions encoded in the story (AC4: import-valid-rows-and-report; AC8: reject duplicates; synchronous processing for hundreds of rows). Developers should NOT begin implementation until these items are confirmed by the PO. Treat this brief as a planning artifact for refinement, not a sprint-ready ticket.
+> **DoR Warning:** The source story does NOT yet meet Definition of Ready. Open Questions 1, 2, 3, 4, and 6 (file size cap, mandatory field list, partial-failure rule, duplicate rule, role/audit policy) plus UX designs are unresolved. OQ5 (approval workflow) is already answered: existing approval rules apply unchanged (per the story's Out of Scope). This brief is written against the assumptions encoded in the story (AC4: import-valid-rows-and-report; AC8: reject duplicates; synchronous processing for hundreds of rows). Developers should not start coding until items 1–5 in the Open Items section below are answered, and step 9 (frontend build) cannot start until item 6 (UX designs) is delivered. Treat this brief as a planning artifact for refinement, not a sprint-ready ticket.
 
 ---
 
@@ -52,7 +52,7 @@ Finance team members need to create many vendor invoice records in a single oper
    - Depends on: 4.
 
 7. **Add backend tests**
-   - What to do: Unit tests for the parser, validators, duplicate detector, and CSV-injection sanitiser. Integration tests for the controller covering all ACs and edge cases. See Testing Strategy.
+   - What to do: Unit tests for the parser, validators, duplicate detector, and CSV-injection sanitizer. Integration tests for the controller covering all ACs and edge cases. See Testing Strategy.
    - Where: Backend — `src/test/java/...`.
    - Depends on: 4, 5.
 
@@ -160,6 +160,8 @@ No breaking changes to existing APIs.
 
 ## Acceptance Criteria Reference
 
+Every acceptance criterion from the source story is mapped to implementation steps below. Edge cases are covered in a separate table.
+
 | AC # | Criterion Summary | Implemented In | How to Verify |
 |------|------------------|----------------|---------------|
 | 1 | Entry point + upload screen with file selector and template link | Steps 9 (UI), nav modification | Navigate to finance area; confirm entry point opens screen |
@@ -170,11 +172,16 @@ No breaking changes to existing APIs.
 | 6 | Non-CSV or oversize file blocked with exact message | Steps 4 (controller pre-checks), 9 (UI message) | Integration test uploading `.pdf` and a too-large file |
 | 7 | Header mismatch blocks import with missing/unknown columns listed | Steps 2 (header validator), 4 (controller), 9 | Integration test with malformed header |
 | 8 | Existing `vendor_id` + `invoice_number` row reported as duplicate, no record modified | Steps 3 (duplicate check), 7 (test) | Integration test seeded with an existing invoice |
-| Edge: empty file | Block with `The uploaded file contains no invoice rows` | Steps 2, 4 | Test with header-only CSV |
-| Edge: invalid amounts | Row failed with `Invalid amount: [field]=[value]`, others continue | Steps 2, 3 | Test with negative/non-numeric amounts |
-| Edge: duplicate within file | Second occurrence failed with `Duplicate invoice within file at row [N]` | Step 3 | Test with two identical rows |
-| Edge: unsupported currency | Row failed with `Unsupported currency: [code]` | Step 2 | Test with bad currency code |
-| Edge: same file twice | Second upload accepted; previously imported rows reported per AC8 | Step 3 | Re-upload test |
+
+### Edge Case Reference
+
+| Edge Case | Expected Behavior | Implemented In | How to Verify |
+|-----------|------------------|----------------|---------------|
+| Empty file (header only) | Block with `The uploaded file contains no invoice rows` | Steps 2, 4 | Test with header-only CSV |
+| Invalid amounts (negative or non-numeric) | Row failed with `Invalid amount: [field]=[value]`, others continue | Steps 2, 3 | Test with negative/non-numeric amounts |
+| Duplicate `vendor_id`+`invoice_number` within file | Second occurrence failed with `Duplicate invoice within file at row [N]` | Step 3 | Test with two identical rows |
+| Unsupported currency | Row failed with `Unsupported currency: [code]` | Step 2 | Test with bad currency code |
+| Same file uploaded twice | Second upload accepted; previously imported rows reported per AC8 | Step 3 | Re-upload test |
 
 ---
 
@@ -218,7 +225,7 @@ No breaking changes to existing APIs.
 ---
 
 ## Open Items
-The following must be resolved by the PO/Finance Lead **before** development begins. Developers should not start coding until items 1–5 are answered, and step 9 cannot start until item 6 is delivered.
+The following must be resolved by the PO/Finance Lead **before** development begins. Developers should not start coding until items 1–5 are answered, and step 9 (frontend build) cannot start until item 6 (UX designs) is delivered. Items 7 and 8 are flagged for resolution during design and do not block coding start.
 
 1. **`MAX_FILE_SIZE_MB` and maximum row count** (Open Question 1). If the row ceiling exceeds ~2000, this story must be re-scoped to async processing with a job-status endpoint and split (>5 points).
 2. **Full mandatory field list and per-field validation rules** (Open Question 2). The story lists nine columns; confirm whether any are optional and the precise validation rule for each (e.g., `description` length cap, `invoice_number` format).
@@ -228,4 +235,5 @@ The following must be resolved by the PO/Finance Lead **before** development beg
 6. **UX designs** for the upload screen and results table — required before step 9 (frontend build).
 7. **Unique constraint on `(vendor_id, invoice_number)`** in the existing `vendor_invoices` table — confirm whether one already exists. Application-level duplicate detection is mandatory either way for the friendly error message, but the absence of a DB constraint creates a small race window under concurrent uploads. Flag during design.
 8. **S3 retention period** for uploaded files and generated error reports — confirm against the finance module's existing convention.
-9. **Run `/review` on the source story** before sprint planning to surface any remaining gaps; this brief was generated directly from the story without a prior `/review` pass.
+
+> **Note on Open Question 5** (approval workflow for imported invoices): already answered in the source story — the existing approval workflow applies unchanged (per the story's Out of Scope section). No action required.

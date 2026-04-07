@@ -15,13 +15,7 @@ If any of these files are missing, warn the user and proceed with available cont
 
 ## Our Technology Stack
 
-The full stack reference lives in [`context/tech-stack.md`](context/tech-stack.md). That file is the single source of truth — when in doubt, read it directly. The summary below is for quick orientation only:
-
-- **Frontend:** React (primary), TypeScript, Playwright for E2E
-- **Backend:** Java Spring Boot (primary), Node.js (secondary), Python for scripting
-- **Databases:** PostgreSQL (primary), MySQL (legacy)
-- **Infrastructure:** Kubernetes + Terraform on AWS
-- **Monitoring:** Datadog, Sentry, PagerDuty
+The stack reference lives in [`context/tech-stack.md`](context/tech-stack.md) and is the single source of truth. Read it directly when answering any stack question — do not duplicate facts here.
 
 ---
 

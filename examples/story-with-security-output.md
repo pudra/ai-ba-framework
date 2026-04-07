@@ -61,8 +61,9 @@
 - **Existing finance role / permission for bulk import access** — unknown (Open Question 6 — confirm with PO/Compliance)
 - **PO decision: partial-failure handling rule (Open Question 3)** — not started; this story assumes "import valid rows, report failures" per AC4
 - **PO decision: duplicate invoice handling rule (Open Question 4)** — not started; this story assumes "reject duplicates" per AC8
+- **PO decision: approval workflow for imported invoices (Open Question 5)** — answered: existing approval workflow applies unchanged per Out of Scope item 3 (no separate review step required)
 - **Finance Lead input: maximum file size and row count (Open Question 1)** — not started; required to set `MAX_FILE_SIZE_MB` before development
-- **Finance Lead input: full mandatory field list and validation rules (Open Question 2)** — not started; required to finalise schema in AC2
+- **Finance Lead input: full mandatory field list and validation rules (Open Question 2)** — not started; required to finalize schema in AC2
 - **UX design for upload screen and results table** — not started
 
 ### Out of Scope
@@ -94,6 +95,6 @@
 ---
 
 **DoR status:** This story does NOT yet meet Definition of Ready. The following must be resolved before sprint planning:
-- Open Questions 1, 2, 3, 4, 6 from the brief (file size, mandatory fields, partial-failure rule, duplicate rule, permissions/audit)
+- Open Questions 1, 2, 3, 4, and 6 from the brief (file size, mandatory fields, partial-failure rule, duplicate rule, permissions/audit). OQ5 is already answered: existing approval workflow applies (see Out of Scope item 3).
 - UX design for upload and results screens
 - PO approval of the assumptions encoded in AC4 and AC8
