@@ -13,7 +13,7 @@ Stakeholder input:
 $ARGUMENTS
 
 ## Your Task
-Analyse the stakeholder input and produce a structured brief using the EXACT headings and format below. Fill every section. If information is genuinely missing, say so explicitly rather than guessing.
+Analyze the stakeholder input and produce a structured brief using the EXACT headings and format below. Fill every section. If information is genuinely missing, say so explicitly rather than guessing.
 
 ## Output Format
 

@@ -51,7 +51,7 @@
 
 ## Checklist Before Approval
 
-- [ ] Every criterion tests exactly one behaviour
+- [ ] Every criterion tests exactly one behavior
 - [ ] All criteria use Given/When/Then format
 - [ ] Specific values are used (no "appropriate", "reasonable", "quickly")
 - [ ] Error messages include exact text

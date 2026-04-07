@@ -14,12 +14,14 @@ If any of these files are missing, warn the user and proceed with available cont
 ---
 
 ## Our Technology Stack
-- **Frontend:** React (primary), TypeScript
-- **Backend:** Java Spring Boot (primary), Node.js (secondary)
-- **Databases:** PostgreSQL (primary), MySQL (legacy systems)
-- **Infrastructure:** Kubernetes, Terraform, AWS
-- **Testing:** Playwright (E2E), JUnit (backend), Jest/React Testing Library (frontend)
-- **Language:** Python for scripting, data tasks, and automation
+
+The full stack reference lives in [`context/tech-stack.md`](context/tech-stack.md). That file is the single source of truth — when in doubt, read it directly. The summary below is for quick orientation only:
+
+- **Frontend:** React (primary), TypeScript, Playwright for E2E
+- **Backend:** Java Spring Boot (primary), Node.js (secondary), Python for scripting
+- **Databases:** PostgreSQL (primary), MySQL (legacy)
+- **Infrastructure:** Kubernetes + Terraform on AWS
+- **Monitoring:** Datadog, Sentry, PagerDuty
 
 ---
 
@@ -86,14 +88,11 @@ If any of these files are missing, warn the user and proceed with available cont
 | `/story` | Generate a complete user story with acceptance criteria | Brief or description |
 | `/review` | Review a story for completeness and gaps | User story text |
 | `/testplan` | Generate test scenarios from a story | User story text |
-| `/impact` | Analyse codebase for change impact | Feature description |
+| `/impact` | Analyze codebase for change impact | Feature description |
 | `/handoff` | Create developer implementation brief | Reviewed story |
 
 ---
 
 ## File Structure
-```
-.claude/commands/     — Claude Code slash commands
-context/              — Shared context files (read before every command)
-templates/            — Blank document templates for manual use
-```
+
+The full structure is documented in [`README.md`](README.md). Single source of truth — do not duplicate here.

@@ -36,7 +36,7 @@ Write 5-8 numbered acceptance criteria. Every criterion MUST follow Given/When/T
 (Continue for 5-8 criteria total)
 
 Rules for acceptance criteria:
-- Each criterion tests exactly ONE behaviour
+- Each criterion tests exactly ONE behavior
 - Include specific values: character limits, timeouts, response codes, field names
 - "The system should work correctly" is NOT an acceptance criterion
 - "The page loads quickly" is NOT testable — use "The page loads within 2000ms"
@@ -45,10 +45,10 @@ Rules for acceptance criteria:
 - At least one criterion must cover an error or validation case
 
 ### Edge Cases
-List 3-5 edge cases that could cause unexpected behaviour:
+List 3-5 edge cases that could cause unexpected behavior:
 - Each edge case describes a specific scenario, not a category
-- Include the expected system behaviour for each case
-- Format: "**When [specific condition]**, the system should [expected behaviour]"
+- Include the expected system behavior for each case
+- Format: "**When [specific condition]**, the system should [expected behavior]"
 
 ### Error Handling
 Define how the system should behave when things go wrong:
@@ -79,7 +79,7 @@ Define how the system should behave when things go wrong:
 - Do NOT use vague language: "appropriate", "reasonable", "user-friendly", "intuitive", "seamless", "efficient" are all banned
 - Do NOT write implementation details or pseudo-code
 - Do NOT reference specific classes, methods, or file paths unless they already exist
-- Do NOT combine multiple behaviours into one acceptance criterion
+- Do NOT combine multiple behaviors into one acceptance criterion
 - Do NOT skip the Edge Cases or Error Handling sections — every story has them
 - If the input is too vague to write testable acceptance criteria, list what information is missing under a "Blockers" heading and stop
 - Use terminology from `context/domain-glossary.md` consistently — do not introduce synonyms

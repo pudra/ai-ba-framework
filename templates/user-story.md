@@ -43,9 +43,9 @@ _(Add up to 8 criteria. Each must be independently testable.)_
 
 ## Edge Cases
 
-1. **When [specific condition]**, the system should [expected behaviour].
-2. **When [specific condition]**, the system should [expected behaviour].
-3. **When [specific condition]**, the system should [expected behaviour].
+1. **When [specific condition]**, the system should [expected behavior].
+2. **When [specific condition]**, the system should [expected behavior].
+3. **When [specific condition]**, the system should [expected behavior].
 
 _(List 3-5 edge cases.)_
 

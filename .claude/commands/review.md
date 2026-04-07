@@ -47,12 +47,12 @@ List specific items that should be in the story but are not:
 
 **Missing Accessibility Requirements:**
 - [List specific accessibility gaps, e.g., "No keyboard navigation path specified for the modal"]
-- [Check for: screen reader support, keyboard navigation, colour contrast, focus management]
+- [Check for: screen reader support, keyboard navigation, color contrast, focus management]
 - If not applicable, state "Accessibility requirements not applicable for this backend-only story"
 
 **Missing Security Considerations:**
-- [List specific security gaps, e.g., "No mention of input sanitisation for the free-text field"]
-- [Check for: authentication, authorisation, input validation, data exposure, rate limiting]
+- [List specific security gaps, e.g., "No mention of input sanitization for the free-text field"]
+- [Check for: authentication, authorization, input validation, data exposure, rate limiting]
 - If not applicable, state "No additional security considerations identified"
 
 ### Questions for the Author

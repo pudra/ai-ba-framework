@@ -74,7 +74,7 @@ If the story requires database changes:
 ### API Changes
 If the story requires API changes:
 - List new or modified endpoints with method, path, request body, and response format
-- Note authentication/authorisation requirements per endpoint
+- Note authentication/authorization requirements per endpoint
 - Flag breaking changes
 - State "No API changes required" if none are needed
 

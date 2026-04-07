@@ -1,6 +1,6 @@
 # Technology Stack
 
-Current technology landscape for the organisation. Reference this when identifying affected systems, estimating complexity, or writing handoff documents.
+Current technology landscape for the organization. Reference this when identifying affected systems, estimating complexity, or writing handoff documents.
 
 ---
 
@@ -96,7 +96,7 @@ src/
 | **Kubernetes (K8s)** | Container orchestration | All services deployed as K8s pods. |
 | **Terraform** | Infrastructure as Code | AWS infrastructure provisioned via Terraform. |
 | **AWS** | Cloud provider | Primary services: ECS, RDS, S3, CloudFront, SQS, Lambda. |
-| **Docker** | Containerisation | All services containerised. Multi-stage builds for production. |
+| **Docker** | Containerization | All services containerized. Multi-stage builds for production. |
 | **GitHub Actions** | CI/CD | Automated build, test, and deployment pipelines. |
 
 ### Environments

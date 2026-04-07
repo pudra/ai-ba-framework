@@ -40,7 +40,7 @@ saving products from the listing page.
 
 ---
 
-#### /impact  --  Analyse the codebase for change impact
+#### /impact  --  Analyze the codebase for change impact
 Scans the project files and identifies which components, services, APIs, and database tables a proposed change will affect.
 
 **Example usage:**

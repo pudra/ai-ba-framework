@@ -76,7 +76,7 @@ Write 3-5 error scenarios covering:
 
 | # | Scenario | Steps | Expected Result | Priority |
 |---|----------|-------|----------------|----------|
-| 1 | [Security test name] | 1. [Step] | [Expected secure behaviour] | P1 |
+| 1 | [Security test name] | 1. [Step] | [Expected secure behavior] | P1 |
 
 Write 2-3 security scenarios covering:
 - Accessing the feature without authentication
@@ -99,7 +99,7 @@ List the test data needed to execute these scenarios:
 - Steps must be concrete actions — "fill in the form" is too vague; "enter 'john@example.com' in the Email field" is correct
 - Priority levels: P1 = must pass before release, P2 = should pass, P3 = nice to have
 - Minimum total scenarios: 12. If you have fewer, you are missing coverage
-- Do NOT duplicate scenarios across sections — each tests a distinct behaviour
+- Do NOT duplicate scenarios across sections — each tests a distinct behavior
 - Do NOT write test code — describe scenarios in plain language that a manual tester can follow
 - If the story is missing information needed to write specific test steps, note the gap under the relevant scenario rather than guessing values
 - Reference acceptance criteria by number where scenarios directly verify them (e.g., "Verifies AC #3")

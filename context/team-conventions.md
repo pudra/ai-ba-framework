@@ -29,7 +29,7 @@ Every user story MUST include:
 1. **User Story statement** — As a / I want to / So that
 2. **Acceptance Criteria** — 5-8 items in Given/When/Then format
 3. **Edge Cases** — 3-5 identified scenarios
-4. **Error Handling** — specific error messages and behaviours
+4. **Error Handling** — specific error messages and behaviors
 5. **Dependencies** — with status
 6. **Out of Scope** — explicitly excluded items
 7. **Notes for Development** — non-functional requirements and constraints
